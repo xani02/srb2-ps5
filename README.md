@@ -1,5 +1,7 @@
 # Sonic Robo Blast 2 2.2.15 for PS5
 
+(Barebones but playable release, released as-is. Entirely made with Codex so expect bugs and crashes and a really unoptimized build. This release is meant for people to pick it up and either improve on it or inspire someone to make a new repo themselves that is actually optimized, as i have zero programming knowledge. For now, here's a "better-than-nothing?" build of srb2)
+
 This is the source for the native PS5 software-renderer port. It builds the `PPSA99233` title for an existing PS5 homebrew setup. The software renderer presents directly to 1080p VideoOut and retains SRB2's in-game resolution settings.
 
 On a PS5 Slim running firmware 13.40, the software port was tested at 1920×1080 through Greenflower Zone and later levels. Saving and loading, browsing and loading add-ons, and quitting back to the PS5 home menu were also verified.
