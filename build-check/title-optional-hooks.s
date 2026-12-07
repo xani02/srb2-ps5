@@ -1,0 +1,15 @@
+.weak ZSTD_trace_decompress_begin
+.hidden ZSTD_trace_decompress_begin
+.weak ZSTD_trace_decompress_end
+.hidden ZSTD_trace_decompress_end
+.weak __dlopen
+.hidden __dlopen
+.weak __dlsym
+.hidden __dlsym
+.weak __dladdr
+.hidden __dladdr
+.weak __dlclose
+.hidden __dlclose
+.weak __dlerror
+.hidden __dlerror
+.section .note.GNU-stack,"",@progbits

@@ -1,0 +1,10 @@
+/build-check/release-engine/
+/build-check/*.o
+/build-check/*.elf
+/build-check/*.log
+/build-check/title-symbols.*
+/dist/
+/native-app/.deps/
+/native-app/build/
+/native-app/runtime/libc.prx
+__pycache__/
