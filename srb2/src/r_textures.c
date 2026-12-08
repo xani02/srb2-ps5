@@ -537,6 +537,8 @@ UINT8 *R_GenerateTexture(size_t texnum)
 #endif
 	}
 
+	Z_Free(opaque_pixels);
+
 	blocksize = (sizeof(column_t) * texture->width) + (sizeof(post_t) * total_posts) + (sizeof(UINT8) * total_pixels);
 	texturememory += blocksize;
 
@@ -551,7 +553,10 @@ UINT8 *R_GenerateTexture(size_t texnum)
 	posts = (post_t *)(block + (sizeof(UINT8) * total_pixels) + (sizeof(column_t) * texture->width));
 
 	memcpy(columns, temp_columns, sizeof(column_t) * texture->width);
-	memcpy(posts, temp_posts, sizeof(post_t) * total_posts);
+	if (total_posts)
+		memcpy(posts, temp_posts, sizeof(post_t) * total_posts);
+	Z_Free(temp_columns);
+	Z_Free(temp_posts);
 
 	texturecolumns[texnum] = columns;
 
@@ -562,6 +567,7 @@ UINT8 *R_GenerateTexture(size_t texnum)
 			column->posts = &posts[column_posts[x]];
 		column->pixels = blocktex + (texture->height * x);
 	}
+	Z_Free(column_posts);
 
 done:
 	// Now that the texture has been built in column cache, it is purgable from zone memory.

@@ -35,6 +35,7 @@ int sceVideoOutRegisterBuffers2(int32_t handle, int32_t set_index, int32_t start
                                struct VideoBuffer *buffers, int32_t count,
                                struct VideoAttribute *attr, int32_t category, void *option);
 int sceVideoOutSubmitFlip(int32_t handle, int32_t buffer, uint32_t mode, int64_t serial);
+int sceVideoOutIsFlipPending(int32_t handle);
 int sceVideoOutWaitVblank(int32_t handle);
 
 _Noreturn void __wrap_I_Error(const char *format, ...);
@@ -203,10 +204,20 @@ SDL_bool srb2_present_indexed(const Uint8 *pixels, const SDL_Color *colors,
     uint32_t palette[256];
     for (unsigned i = 0; i < 256; ++i)
         palette[i] = black | ((uint32_t)colors[i].b << 16) | ((uint32_t)colors[i].g << 8) | colors[i].r;
+
+    // The next buffer is safe to overwrite once the previous flip takes effect.
+    // Let that flip run while the engine renders the next frame.
+    int pending = sceVideoOutIsFlipPending(display);
+    while (pending > 0)
+    {
+        check_video(sceVideoOutWaitVblank(display), "VideoOut vblank wait");
+        pending = sceVideoOutIsFlipPending(display);
+    }
+    check_video(pending, "VideoOut flip status");
+
     uint32_t *output = (uint32_t *)((uint8_t *)video_memory + buffer_index * PS5_VIDEOOUT_BUFFER_SIZE);
     copy_frame(output, pixels, palette);
     check_video(sceVideoOutSubmitFlip(display, buffer_index, 1, serial++), "VideoOut flip");
-    check_video(sceVideoOutWaitVblank(display), "VideoOut vblank wait");
     buffer_index ^= 1;
     return SDL_TRUE;
 }

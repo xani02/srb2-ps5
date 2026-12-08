@@ -6,7 +6,7 @@ This is the source for the native PS5 software-renderer port. It builds the `PPS
 
 On a PS5 Slim running firmware 13.40, the software port was tested at 1920×1080 through Greenflower Zone and later levels. Saving and loading, browsing and loading add-ons, and quitting back to the PS5 home menu were also verified.
 
-The source archive contains the port, the patched SRB2 engine, the native build tools, and the exFAT writer. Obtain the SRB2 2.2.15 full game-data ZIP separately. The game-data and third-party notices are in `srb2/`. The build uses the native boilerplate's icon for locally generated images.
+The source archive contains the port, the patched SRB2 engine, the native build tools, and the exFAT writer. Obtain the SRB2 2.2.15 full game-data ZIP separately. The game-data and third-party notices are in `srb2/`. The PS5 home-screen icon is the 512×512 PNG from SRB2's macOS icon at `srb2/src/sdl/macosx/Srb2mac.icns`.
 
 ## Build on Linux or WSL
 
